@@ -10,21 +10,21 @@ Unlike standard prefix compaction (which summarizes everything before a cut poin
 
 ## How it works
 
-1. You run `/nevermind` (or `/nevermind <focus>`, e.g. `/nevermind keep schema work, drop CI debugging`).
-2. The extension sends a hidden prompt (`display: false`) containing a compact numbered map (`#1..#N`) of visible context entries with estimated token sizes. Because no tools or system prompt sections change, the request hits the warm prompt cache on the existing conversation.
-3. The model responds with a single JSON excision plan using three operations:
-   - `drop` — omit a dead-end span completely.
-   - `fold` — collapse a completed span into a concise summary.
+1. You run `/nevermind` (or `/nevermind <prompt>`, e.g. `/nevermind keep schema work, drop CI debugging`).
+2. In a small hidden sequence of turns, the model is given a map of the session history and asked come up with a JSON excision plan with 3 options for each The model responds with a single JSON excision plan using three operations:
+   - `<omit>` - keep the entry in the session as-is.
+   - `drop` — omit the span completely.
+   - `fold` — collapse a span into a concise summary. The model itself writes the summary.
    - `elide` — replace a single heavy tool output with a compact takeaway stub.
-4. At turn end (`turn_end`), the extension validates tool-call/tool-result pairing and role order, commits native Pi `context_edit` entries for the chosen cuts, and omits the `/nevermind` prompt and response themselves so zero excision chatter remains in model context.
-5. A compact TUI-only summary card shows what was cut and the estimated token savings. Raw session history and TUI scrollback remain intact.
+4. At turn end (`turn_end`), the extension validates tool-call/tool-result pairing and role order, commits native Pi `context_edit` entries for the chosen cuts, and omits the `/nevermind` prompt and response themselves.
+5. A compact TUI-only summary card shows what was cut and the estimated token savings. Raw session history and TUI scrollback remain intact, you can rewind back behind it. Shoutout Mario, I love pi's session model.
 
-When `funes_query` is active in the session, every `elide` and `fold` stub automatically includes the exact `funes` `read_session(...)` pointer (`from_seq..to_seq`) so excised details can be retrieved later.
+Dogfood: When [funes](https://github.com/drew-myers/funes) is active in the session, every `elide` and `fold` stub automatically includes a pointer to the funes long term memory.
 
 ## Commands
 
 - `/nevermind [focus]` — ask the model to prune the current context window.
-- `/nevermind undo` — navigate back to the pre-excision tree leaf if no new messages have been added since.
+- `/nevermind undo` — navigate back to the pre-excision tree leaf if no new messages have been added since. If it goes sideways, though you can just rewind too.
 
 ## Quick start
 
