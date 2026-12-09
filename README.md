@@ -18,7 +18,7 @@ You might call it bitter lesson for compaction, the model already has all its co
    - `drop` — omit the entry completely.
    - `fold` — collapse a span of entries into a concise summary. The model itself writes the summary.
    - `elide` — replace a single heavy tool output with a compact takeaway stub.
-4. At turn end (`turn_end`), the extension validates tool-call/tool-result pairing and role order, commits native Pi `context_edit` entries for the chosen cuts, and omits the `/nevermind` prompt and response themselves.
+4. At turn end, the extension validates tool-call/tool-result pairing and role order, commits native Pi `context_edit` entries for the chosen cuts, and omits the `/nevermind` prompt and response themselves. So, the model goes back to normal and forgets that it just edited its own session.
 5. A compact TUI-only summary card shows what was cut and the estimated token savings. Raw session history and TUI scrollback remain intact, you can rewind back behind it. Shoutout Mario, I love pi's session model.
 
 Dogfood: When [funes](https://github.com/drew-myers/funes) is active in the session, every `elide` and `fold` stub automatically includes a pointer to the funes long term memory.
