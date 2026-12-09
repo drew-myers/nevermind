@@ -8,13 +8,15 @@ A Pi extension that lets the active model selectively prune its own context wind
 
 Unlike standard prefix compaction (which summarizes everything before a cut point into prose), `/nevermind` lets the model keep active work verbatim while surgically dropping dead ends, folding completed sub-tasks, and eliding bulky tool outputs.
 
+You might call it bitter lesson for compaction, the model already has all its context and is well-qualified to decide what is important and what isn't.
+
 ## How it works
 
 1. You run `/nevermind` (or `/nevermind <prompt>`, e.g. `/nevermind keep schema work, drop CI debugging`).
 2. In a small hidden sequence of turns, the model is given a map of the session history and asked come up with a JSON excision plan with 4 options for each The model responds with a single JSON excision plan using three operations:
    - `<omit>` - keep the entry in the session as-is.
-   - `drop` — omit the span completely.
-   - `fold` — collapse a span into a concise summary. The model itself writes the summary.
+   - `drop` — omit the entry completely.
+   - `fold` — collapse a span of entries into a concise summary. The model itself writes the summary.
    - `elide` — replace a single heavy tool output with a compact takeaway stub.
 4. At turn end (`turn_end`), the extension validates tool-call/tool-result pairing and role order, commits native Pi `context_edit` entries for the chosen cuts, and omits the `/nevermind` prompt and response themselves.
 5. A compact TUI-only summary card shows what was cut and the estimated token savings. Raw session history and TUI scrollback remain intact, you can rewind back behind it. Shoutout Mario, I love pi's session model.
