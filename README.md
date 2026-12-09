@@ -11,7 +11,7 @@ Unlike standard prefix compaction (which summarizes everything before a cut poin
 ## How it works
 
 1. You run `/nevermind` (or `/nevermind <prompt>`, e.g. `/nevermind keep schema work, drop CI debugging`).
-2. In a small hidden sequence of turns, the model is given a map of the session history and asked come up with a JSON excision plan with 3 options for each The model responds with a single JSON excision plan using three operations:
+2. In a small hidden sequence of turns, the model is given a map of the session history and asked come up with a JSON excision plan with 4 options for each The model responds with a single JSON excision plan using three operations:
    - `<omit>` - keep the entry in the session as-is.
    - `drop` — omit the span completely.
    - `fold` — collapse a span into a concise summary. The model itself writes the summary.
