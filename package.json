@@ -1,0 +1,16 @@
+{
+  "name": "nevermind",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "User-invoked self-excision (/nevermind) extension for Pi",
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  }
+}
