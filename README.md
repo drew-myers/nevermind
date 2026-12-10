@@ -8,7 +8,7 @@ A Pi extension that lets the active model selectively prune its own context wind
 
 Unlike standard prefix compaction (which summarizes everything before a cut point into prose), `/nevermind` lets the model keep active work verbatim while surgically dropping dead ends, folding completed sub-tasks, and eliding bulky tool outputs.
 
-You might call it bitter lesson for compaction, the model already has all its context and is well-qualified to decide what is important and what isn't. Works better with smarter models, and it busts cache just like compaction so use it sparingly.
+This is inspired by the model-led context management from [freehand](https://microsoft.github.io/FreeHand/). The model already has all its context and is well-qualified to decide what is important and what isn't. For now this is human initiated where you'd use compaction because it busts the cache and should be used sparingly. Works better with smarter models.
 
 ## How it works
 
